@@ -225,7 +225,7 @@ const CLEFP={"g_clef": "M 434.0 2.0 Q 464.0 -103.0 464.0 -170.0 Q 464.0 -223.0 4
     return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(url); return r.text(); }).then(parseCSV);
   }
 
-  Promise.all([load('data/fingerings.csv'), load('data/trills.csv')]).then(function (res) {
+  Promise.all([load('fingerings.csv'), load('trills.csv')]).then(function (res) {
     res[0].forEach(function (r) {
       (FING[r['音名']] = FING[r['音名']] || []).push({ no: r['管理No.'], p: nums(r['押す']), h: nums(r['半分']), o: nums(r['任意']), u: r['用途'] });
     });
