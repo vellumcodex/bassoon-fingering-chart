@@ -16,7 +16,7 @@ const CLEFP={"g_clef": "M 434.0 2.0 Q 464.0 -103.0 464.0 -170.0 Q 464.0 -223.0 4
   var Y0 = 134, G = 6;
   var SVGNS = 'http://www.w3.org/2000/svg';
 
-  var state = { tab: 'single', clef: 'bass', nat: 'F2', acc: 0 };
+  var state = { tab: 'single', clef: 'bass', nat: null, acc: 0 };
   var FING = {}, TRILLS = [];
 
   function dn(n) { return parseInt(n.slice(1), 10) * 7 + L.indexOf(n[0]); }
@@ -116,15 +116,15 @@ const CLEFP={"g_clef": "M 434.0 2.0 Q 464.0 -103.0 464.0 -170.0 Q 464.0 -223.0 4
       var b = el('button', { type: 'button', class: 'seg-btn' + (state.clef === k ? ' is-active' : ''), 'aria-pressed': state.clef === k ? 'true' : 'false', text: CLEF[k].label }, cs);
       b.addEventListener('click', function () {
         var NC = CLEF[k], nn = state.nat;
-        if (dn(nn) < dn(NC.from) || dn(nn) > dn(NC.to)) nn = k === 'bass' ? 'F2' : (k === 'tenor' ? 'A3' : 'A4');
+        if (nn && (dn(nn) < dn(NC.from) || dn(nn) > dn(NC.to))) nn = null;
         state.clef = k; state.nat = nn;
-        var c = chrom(nn, state.acc); if (c < MIN_C || c > MAX_C) state.acc = 0;
+        if (nn) { var c = chrom(nn, state.acc); if (c < MIN_C || c > MAX_C) state.acc = 0; }
         render();
       });
     });
     var as = document.getElementById('accs'); as.textContent = '';
     [[-1, 'フラット'], [0, 'ナチュラル'], [1, 'シャープ']].forEach(function (x) {
-      var a = x[0], c = chrom(state.nat, a), ok = c >= MIN_C && c <= MAX_C;
+      var a = x[0], c = state.nat ? chrom(state.nat, a) : MIN_C, ok = c >= MIN_C && c <= MAX_C;
       var b = el('button', { type: 'button', class: 'seg-btn acc' + (state.acc === a ? ' is-active' : ''), 'aria-label': x[1], 'aria-pressed': state.acc === a ? 'true' : 'false' }, as);
       if (!ok) b.disabled = true;
       b.appendChild(accIcon(a));
@@ -188,6 +188,9 @@ const CLEFP={"g_clef": "M 434.0 2.0 Q 464.0 -103.0 464.0 -170.0 Q 464.0 -223.0 4
 
   function renderResults() {
     var nat = state.nat, acc = state.acc;
+    var head = document.querySelector('.result-head'), list0 = document.getElementById('cards'), empty0 = document.getElementById('empty');
+    head.hidden = !nat;
+    if (!nat) { list0.textContent = ''; empty0.hidden = false; empty0.textContent = '五線譜の音符をクリックすると、運指が表示されます。'; return; }
     var selName = nat[0] + (acc === 1 ? '♯' : acc === -1 ? '♭' : '') + nat.slice(1);
     var can = canon(chrom(nat, acc));
     document.getElementById('sel-name').textContent = selName;
