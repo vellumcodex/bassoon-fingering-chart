@@ -1,0 +1,125 @@
+/* ファゴット運指表 — Fagottisten Atelier
+   色・フォントは /fagott-atelier/common/theme.css の変数を使う */
+
+:root, :root[data-theme="light"] { --sel-bg: #16140F; --sel-ink: #F4F0E6; }
+:root[data-theme="dark"] { --sel-bg: #C9B48A; --sel-ink: #12110E; }
+
+html, body { margin: 0; }
+body {
+  min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* ---------- header ---------- */
+.hero { position: relative; overflow: hidden; background: var(--hero); color: var(--hero-ink); border-bottom: 1px solid var(--hero-line); }
+.hero-img { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; pointer-events: none; opacity: var(--img-opacity);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 50%); mask-image: linear-gradient(90deg, transparent 0, #000 50%); }
+.hero-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.hero-inner { position: relative; max-width: 1200px; margin: 0 auto; padding: 14px 48px 32px; display: flex; flex-direction: column; gap: 14px; }
+.hero-bar { display: flex; justify-content: space-between; align-items: center; }
+.hero-bar .fa-home { color: var(--hero-gold); }
+.hero-title { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--hero-gold); }
+.hero h1 { margin: 0; font-family: var(--font-serif-jp); font-weight: 500; font-size: 32px; letter-spacing: .06em; }
+
+/* ---------- layout ---------- */
+.main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 48px 64px; display: flex; flex-direction: column; gap: 28px; }
+.area { display: flex; flex-direction: column; gap: 32px; }
+
+.tabs { display: flex; gap: 32px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tab { flex: none; min-height: 44px; padding: 0 0 6px; background: none; border: 0; border-bottom: 2px solid transparent;
+  font-family: var(--font-serif-jp); font-size: 16px; letter-spacing: .06em; color: var(--muted); cursor: pointer; }
+.tab.is-active { color: var(--ink); border-bottom-color: var(--gold); }
+.tab:focus-visible, .seg-btn:focus-visible, .note:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- picker ---------- */
+.picker { display: flex; flex-direction: column; gap: 12px; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 22px; padding: 3px; gap: 2px; }
+.seg-btn { min-height: 38px; padding: 0 16px; border: 1px solid var(--line); border-radius: 19px; background: transparent;
+  font-family: var(--font-serif-jp); font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.seg-btn.acc { min-width: 44px; }
+.seg-btn.is-active { background: var(--sel-bg); color: var(--sel-ink); border-color: var(--sel-bg); }
+.seg-btn:disabled { color: var(--chip); border-color: var(--line-2); cursor: default; }
+.acc-ico { display: block; fill: none; stroke: currentColor; }
+
+.staff-box { border: 1px solid var(--line); background: var(--card); }
+.staff { position: relative; container-type: inline-size; --u: calc(100cqw / 1104); aspect-ratio: 1104 / 210; }
+.staff-line, .ledger { position: absolute; height: max(1px, calc(1 * var(--u))); background: var(--ink); }
+.staff-line { left: calc(16 * var(--u)); right: calc(16 * var(--u)); }
+.ledger { width: calc(26 * var(--u)); }
+.clef { position: absolute; left: calc(16 * var(--u)); top: 0; width: calc(64 * var(--u)); height: calc(210 * var(--u)); overflow: visible; fill: var(--ink); }
+.note { position: absolute; width: calc(28 * var(--u)); height: calc(28 * var(--u)); padding: 0; border: 0; background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; }
+.note .head { display: block; width: calc(15 * var(--u)); height: calc(11 * var(--u)); border: calc(1.4 * var(--u)) solid var(--ink); border-radius: 50%; transform: rotate(-20deg); }
+.note:hover .head { border-color: var(--gold); }
+.note.is-active .head { background: var(--gold); border-color: var(--gold); }
+.note-acc { position: absolute; right: calc(50% + 10 * var(--u)); top: 50%; overflow: visible; fill: none; stroke: var(--gold); }
+.note-acc.sharp { width: calc(9 * var(--u)); height: calc(22 * var(--u)); margin-top: calc(-11 * var(--u)); }
+.note-acc.flat { width: calc(8 * var(--u)); height: calc(22 * var(--u)); margin-top: calc(-15 * var(--u)); }
+
+/* ---------- result ---------- */
+.result { display: flex; flex-direction: column; gap: 16px; }
+.result-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.result-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sel-name { font-family: var(--font-display); font-size: 56px; line-height: 1; }
+.sel-sub { font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: var(--muted); align-items: center; }
+.legend > span { display: inline-flex; gap: 6px; align-items: center; }
+.lg { display: inline-block; width: 12px; height: 12px; border-radius: 6px; border: 1.2px solid var(--ink); box-sizing: border-box; }
+.lg-on { background: var(--ink); }
+.lg-half { background: linear-gradient(0deg, var(--ink) 50%, transparent 50%); }
+.lg-opt { border-style: dashed; }
+.lg-mv-on { background: var(--gold); border-color: var(--gold); }
+.lg-mv-off { border: 2px solid var(--gold); }
+
+.cards { display: flex; flex-wrap: wrap; gap: 16px; }
+.fcard { background: var(--card); border: 1px solid var(--line); padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 12px; width: fit-content; }
+.fcard-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.fcard-title { font-family: var(--font-display); font-size: 24px; }
+.fcard-kind { font-size: 11px; letter-spacing: .1em; padding: 3px 8px; border: 1px solid var(--gold); color: var(--gold); }
+.fcard-use { border-top: 1px solid var(--line-2); padding-top: 10px; font-size: 12px; color: var(--body); max-width: 211px; }
+.fcard-use .lbl { color: var(--muted); margin-right: 1em; }
+
+.dg { display: block; height: 420px; width: calc(420px * 182 / 362); }
+.dg-center { stroke: var(--ink); stroke-width: 1.4; }
+.dg-divider { stroke: var(--muted); stroke-width: .6; stroke-dasharray: 3 2.5; }
+.dg .key { fill: none; stroke: var(--ink); stroke-width: 1.1; }
+.dg .key.thick { stroke-width: 2; }
+.dg .key.on { fill: var(--ink); }
+.dg .key.opt { stroke-dasharray: 2.5 2; }
+.dg .key.mv-on { fill: var(--gold); stroke: var(--gold); }
+.dg .key.mv-off { stroke: var(--gold); stroke-width: 2; }
+.dg .half { fill: var(--ink); }
+
+.empty { margin: 0; padding: 32px 0; font-size: 13px; color: var(--muted); }
+
+/* ---------- footer ---------- */
+.foot { border-top: 1px solid var(--line); background: var(--hero); }
+.foot-inner { max-width: 1200px; margin: 0 auto; padding: 20px 48px; font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  .hero-img { width: 55%; opacity: calc(var(--img-opacity) * .5); }
+  .hero-inner { padding: 10px 16px 22px 20px; gap: 10px; }
+  .eyebrow { font-size: 10px; }
+  .hero h1 { font-size: 24px; }
+  .main { padding: 20px 20px 40px; gap: 20px; }
+  .area { gap: 24px; }
+  .tabs { gap: 18px; }
+  .tab { font-size: 14px; }
+  .seg-btn { padding: 0 12px; font-size: 12px; }
+  .seg-btn.acc { min-width: 40px; }
+  .staff { --u: calc(100cqw / 480); aspect-ratio: 480 / 210; }
+  .sel-name { font-size: 44px; }
+  .cards { gap: 12px; justify-content: center; }
+  .fcard { padding: 14px; }
+  .fcard-title { font-size: 20px; }
+  .fcard-use { max-width: 136px; }
+  .dg { height: 270px; width: calc(270px * 182 / 362); }
+  .foot-inner { padding: 20px; }
+}
